@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine 💖</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial;
+      background: #fff0f3;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    button {
+      font-size: 20px;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    #start {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    #yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    #no {
+      background: #adb5bd;
+      position: absolute;
+    }
+  </style>
+</head>
+<body>
+
+<div id="startScreen">
+  <h1>💌 Click to Start</h1>
+  <button id="start" onclick="startValentine()">Start</button>
+</div>
+
+<div id="mainScreen" style="display:none;">
+  <h1>Will you be my Valentine ❤️</h1>
+  <button id="yes" onclick="yesClicked()">Yes</button>
+  <button id="no">No</button>
+</div>
+
+<script>
+  const noBtn = document.getElementById("no");
+
+  function startValentine() {
+    document.getElementById("startScreen").style.display = "none";
+    document.getElementById("mainScreen").style.display = "block";
+
+    noBtn.addEventListener("mouseover", moveButton);
+    noBtn.addEventListener("click", moveButton);
+  }
+
+  function moveButton() {
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 60);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  }
+
+  function yesClicked() {
+    document.body.innerHTML =
+      "<h1 style='color:#ff4d6d'>Yay! ❤️🥰</h1>";
+  }
+</script>
+
+</body>
+</html>
+
